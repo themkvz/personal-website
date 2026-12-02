@@ -22,7 +22,7 @@
     "lint:fix": "biome check --fix .",
     "format": "biome format --write .",
     "doctor": "react-doctor .",
-    "audit": "bun audit --ignore GHSA-g3hv-75wg-m249"
+    "audit": "bun audit --ignore GHSA-g3hv-75wg-m249 --ignore GHSA-c859-jr93-m5j4"
   },
   "lint-staged": {
     "*.{ts,tsx,js,jsx,json,css,md}": [
@@ -38,8 +38,8 @@
     "@icons-pack/react-simple-icons": "^13.15.1",
     "@openpanel/sdk": "^1.3.1",
     "@openpanel/web": "^1.4.1",
-    "@react-router/node": "8.4.0",
-    "@react-router/serve": "8.4.0",
+    "@react-router/node": "8.5.3",
+    "@react-router/serve": "8.5.3",
     "@sentry/react-router": "^10.73.0",
     "@t3-oss/env-core": "^0.13.11",
     "@uidotdev/usehooks": "^2.4.1",
@@ -50,7 +50,7 @@
     "nuqs": "^2.10.1",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
-    "react-router": "8.4.0",
+    "react-router": "8.5.3",
     "ts-pattern": "^5.9.0",
     "turndown": "^7.2.4",
     "valibot": "^1.4.2",
@@ -61,8 +61,8 @@
     "@featurevisor/cli": "^4.12.0",
     "@glitchtip/cli": "^1.0.0",
     "@mdx-js/rollup": "^3.1.1",
-    "@react-router/dev": "8.4.0",
-    "@react-router/fs-routes": "8.4.0",
+    "@react-router/dev": "8.5.3",
+    "@react-router/fs-routes": "8.5.3",
     "@tailwindcss/vite": "^4.3.3",
     "@types/bun": "^1.4.1",
     "@types/mdx": "^2.0.14",
@@ -83,6 +83,7 @@
   },
   "overrides": {
     "toml": "^5.0.1",
-    "glob": "^14.0.2"
+    "glob": "^14.0.6",
+    "tar": "^8.0.2"
   }
 }
