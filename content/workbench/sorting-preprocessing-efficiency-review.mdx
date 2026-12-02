@@ -1,0 +1,51 @@
+---
+title: Deterministic preprocessing for sorting algorithms
+lane: keeping
+summary: Experimental review of seven deterministic preprocessing methods for sorting and why faster sorting can still mean slower total runtime.
+publishedAt: 2026-12-02
+topics:
+  - algorithms
+  - sorting
+  - performance
+  - research
+draft: true
+related:
+  - browser-performance-debugging
+  - learning-challenges-oop-review
+---
+
+This is a review of a paper by Viktor I. Shynkarenko and Oleksii V. Makarov. The authors test whether partially ordering an array before sorting makes the process faster. They propose seven deterministic preprocessing methods and test them with sorting algorithms of different computational complexity.
+
+## How the authors tested it
+
+The authors implemented seven deterministic preprocessing methods in C++. The set includes fast preprocessing, preprocessing with memory, preprocessing with reversal, and their block variations.
+
+They tested these methods with Quick Sort, Insertion Sort, and Cocktail Sort on arrays of random integers of different sizes. For each run, they measured the change in array orderedness and the S-metric, which shows the relative runtime advantage of one algorithm over another. They ran 51 trials for statistical evaluation.
+
+## What the experiments showed
+
+Preprocessing helped most when paired with algorithms that run faster on partially sorted arrays.
+
+- Preprocessing with memory gave the best results with Insertion Sort and Cocktail Sort. The S-metric approached 0.99.
+- Fast preprocessing also sped up Insertion Sort and Cocktail Sort, though by less.
+- For Quick Sort, the combined time of preprocessing and sorting was longer than running Quick Sort alone.
+- Preprocessing with reversal had almost no effect on efficiency.
+- Among block methods, local variants beat global variants.
+
+## What stands out
+
+Preprocessing does not always speed up the whole program. The time spent on preprocessing can exceed the time saved during sorting. When you work with large data volumes, measure the total time of preprocessing and sorting together.
+
+Algorithm choice decides whether the change helps. The same preprocessing speeds up Insertion Sort and increases total runtime with Quick Sort. Theoretical complexity is not enough to predict this. You have to test optimizations experimentally.
+
+The CPU cache effect also stood out to me. Block processing may reduce cache misses. That explains why memory access patterns matter when you work with large data structures.
+
+## What is missing
+
+The paper compares preprocessing methods across sorting algorithms with real measurements and shows that the result depends on both the algorithm and the data. Measuring the full sequence of operations is what counts, because faster sorting can still produce a longer total runtime.
+
+Future tests should cover other data types, different CPU architectures, and more modern sorting algorithms.
+
+## References and copyright
+
+- [Study of the efficiency of some deterministic preprocessing methods for sorting algorithms](https://doi.org/10.15407/pp2023.04.003). Viktor I. Shynkarenko and Oleksii V. Makarov, Problems in Programming, 2023, No. 4, pp. 3-14. Source of the research summarized above.
