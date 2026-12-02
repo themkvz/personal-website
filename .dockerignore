@@ -1,7 +1,8 @@
 .react-router
 build
 node_modules
-README.md
+*.md
+LICENSE
 .git
 .gitignore
 .husky
@@ -12,6 +13,13 @@ Dockerfile
 .env.*
 openspec
 design
+docs
+tasks
+scripts
+biome.json
+components.json
+doctor.config.json
+skills-lock.json
 .claude
 .github
 .agents
