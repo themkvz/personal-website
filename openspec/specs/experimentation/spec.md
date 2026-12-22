@@ -6,7 +6,7 @@ Provide component-level feature evaluation with consistent server rendering and 
 
 ### Requirement: Consistent rendered variants
 
-The application SHALL supply a shared feature-definition snapshot and targeting attributes for evaluation during server rendering and browser hydration. Nested components SHALL consume feature values directly without per-feature loader results or values passed through intermediate components. The initial HTML and hydrated UI MUST use the same resolved value without hiding content or swapping a fallback for a fetched variant after hydration. Client navigation SHALL evaluate destination content using the committed destination URL and current feature snapshot, adopting any new bootstrap snapshot atomically.
+The application SHALL supply a shared feature-definition snapshot and targeting attributes for evaluation during server rendering and browser hydration. Nested components SHALL consume feature values directly without per-feature loader results or values passed through intermediate components. The initial HTML and hydrated UI MUST use the same resolved value without hiding content or swapping a fallback for a fetched variant after hydration. Client navigation SHALL evaluate destination content synchronously using the current feature snapshot and visitor targeting context.
 
 #### Scenario: Assigned variant on first visit
 - **WHEN** a visitor receives a non-default variant
@@ -17,8 +17,8 @@ The application SHALL supply a shared feature-definition snapshot and targeting 
 - **THEN** the destination first displays its resolved variant without an intermediate destination fallback
 
 #### Scenario: Definitions change after response
-- **WHEN** GrowthBook definitions update after the server has returned a page’s feature snapshot
-- **THEN** the snapshot remains unchanged through hydration and ordinary rerenders; a reload or committed root-loader revalidation can replace it, and client navigation can reevaluate URL targeting
+- **WHEN** feature definitions update in a new build after the server has returned a page's feature snapshot
+- **THEN** the mounted document snapshot remains unchanged through hydration, ordinary rerenders, and client navigation until a full reload loads the new bundle
 
 #### Scenario: Deeply nested consumer
 - **WHEN** a component several levels below the page consumes a feature
@@ -26,11 +26,11 @@ The application SHALL supply a shared feature-definition snapshot and targeting 
 
 #### Scenario: Client-only mount
 - **WHEN** an interaction mounts a new feature-consuming component after hydration
-- **THEN** it evaluates synchronously from the current snapshot without a GrowthBook network request
+- **THEN** it evaluates synchronously from the in-memory datafile instance without a network request
 
 ### Requirement: Shared assignment identity and isolation
 
-GrowthBook assignment SHALL use the same visitor fingerprint as OpenPanel attribution. Unchanged identity, targeting attributes, and experiment configuration SHALL yield the same assignment. Concurrent visitors' attributes and assignments MUST remain isolated, including through shared HTTP caches.
+Feature and experiment assignment SHALL use the same visitor fingerprint as OpenPanel attribution. Unchanged identity, targeting attributes, and experiment configuration SHALL yield the same assignment. Concurrent visitors' attributes and assignments MUST remain isolated, including through shared HTTP caches.
 
 #### Scenario: Repeat visit
 - **WHEN** a visitor returns with an unchanged fingerprint, targeting attributes, and experiment configuration
@@ -76,38 +76,38 @@ The application SHALL submit at most one exposure attempt per fingerprint, exper
 - **WHEN** a visitor is outside the experiment or consumes a flag with no experiment participation
 - **THEN** no experiment exposure is fabricated
 
-### Requirement: Bounded fallback and recovery
+### Requirement: Repository-authored feature definitions and validation
 
-Cold initialization SHALL wait no longer than 1,000 ms for GrowthBook before using explicit safe fallback values. Missing or invalid feature values SHALL also use their fallback. Cached usable definitions SHALL remain usable during refresh failure. Recovery SHALL apply to later server payload responses; an existing browser snapshot SHALL change only on reload or committed root-loader revalidation. Analytics failures MUST NOT prevent rendering or navigation and MUST NOT cause unhandled rejections.
+Feature flags, experiment variations, targeting attributes, and evaluation test specs SHALL be authored in the repository and compiled into a static JSON datafile before the application builds or runs. The repository SHALL provide validation commands that lint definitions and run test specs offline. No external feature-flag service, API host, or client key SHALL be required, and the browser SHALL make no network request for feature definitions.
 
-#### Scenario: Cold outage
-- **WHEN** GrowthBook is unavailable and no usable definitions are cached
-- **THEN** initialization stops waiting within the bound, SSR and hydration display the same fallback, and no assigned-variant event is emitted
+#### Scenario: Definitions validate and compile offline
+- **WHEN** the feature validation and datafile build commands run in an environment without external network access
+- **THEN** attribute, feature, and test definitions are linted, all declarative test specs pass, and a deterministic JSON datafile is produced
 
-#### Scenario: Invalid remote value
-- **WHEN** a feature value violates the consumer's expected value contract
-- **THEN** the consumer renders its safe fallback and does not claim exposure to the rejected value
+#### Scenario: Invalid definition or failing test spec
+- **WHEN** a feature definition violates schema constraints or a declarative test assertion fails
+- **THEN** the validation command exits with a non-zero status and identifies the offending feature or test spec
 
-#### Scenario: Refresh and recovery
-- **WHEN** a refresh fails and later succeeds
-- **THEN** existing usable definitions support server payload responses during the outage and later loader responses can supply recovered definitions without mutating an existing browser snapshot
+#### Scenario: Zero external connection configuration
+- **WHEN** the application starts or builds with no feature-flag environment variables set
+- **THEN** server rendering and browser hydration evaluate features directly from the compiled datafile without warning or error
+
+#### Scenario: No browser feature network traffic
+- **WHEN** an experiment page and its network activity are inspected
+- **THEN** the browser evaluates the compiled datafile locally and neither fetches nor streams from any external feature-flag host
+
+### Requirement: Safe fallback and analytics resilience
+
+Feature evaluation SHALL execute synchronously in memory from the compiled datafile and fall back to explicit safe default values when a feature is disabled, unallocated, or absent from the datafile. Analytics failures MUST NOT prevent rendering or navigation and MUST NOT cause unhandled rejections.
+
+#### Scenario: Disabled or unallocated feature
+- **WHEN** a consumed feature is disabled, unallocated for the visitor's bucket, or absent from the datafile
+- **THEN** SSR and hydration display the explicit fallback value and no experiment exposure event is emitted
+
+#### Scenario: Invalid or unexpected value
+- **WHEN** a feature evaluation yields a nullish or unmapped value for the consumer's contract
+- **THEN** the consumer renders its safe fallback and does not claim exposure to a rejected variation
 
 #### Scenario: Analytics unavailable
 - **WHEN** OpenPanel is blocked or event submission rejects
 - **THEN** experiment content and navigation continue normally without an unhandled rejection; delivery is best effort
-
-### Requirement: Explicit connection configuration
-
-The integration SHALL accept a public GrowthBook API host and SDK client key as a pair. With neither configured, consumers SHALL render fallbacks without GrowthBook network requests or exposure events. Partial configuration or a malformed HTTP(S) host SHALL fail environment validation with variable names only. Browser streaming and automatic GrowthBook fetching SHALL remain disabled. No GrowthBook management credential SHALL be required or exposed.
-
-#### Scenario: Disabled integration
-- **WHEN** both connection variables are absent
-- **THEN** existing pages work and all experiment consumers receive their fallback values
-
-#### Scenario: Invalid configuration
-- **WHEN** only one connection variable is present or the host is malformed
-- **THEN** validation fails before serving traffic and names the invalid variables without logging their values
-
-#### Scenario: Browser payload
-- **WHEN** an experiment page and its network activity are inspected
-- **THEN** the browser receives the configured SDK connection’s feature definitions, targeting rules, and required visitor targeting attributes; it neither fetches nor streams from GrowthBook and receives no management credentials or decryption secrets

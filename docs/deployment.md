@@ -13,8 +13,6 @@ The three `VITE_*` variables are inlined into the browser bundle at **build time
 | `VITE_GLITCHTIP_DSN` | build time and run time | yes |
 | `OP_CLIENT_SECRET` | run time | yes |
 | `FINGERPRINT_SECRET` | run time | yes, at least 32 characters |
-| `GROWTHBOOK_API_HOST` | run time | no, set both or neither |
-| `GROWTHBOOK_CLIENT_KEY` | run time | no, set both or neither |
 | `PORT` | run time | no, defaults to `3000` |
 
 `bun run verify:bundle` fails if a server-only variable name appears in `build/client`.

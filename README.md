@@ -28,7 +28,7 @@ The repository is public as a reference for React Router 8 projects, mainly the 
 
 ```mermaid
 flowchart LR
-  MDX["content/*.mdx"] -->|"valibot schema<br/>at module load"| Index["src/content/index.ts<br/>typed collections"]
+  MDX["content/*.mdx"] -->|"valibot schema<br/>at module load"| Index["src/content/<br/>typed collections"]
   Index --> Loaders["route loaders<br/>src/routes/"]
   Loaders -->|"MDX → HTML<br/>bodies.server.ts"| SSR["entry.server.tsx<br/>SSR + CSP nonce"]
   SSR -->|"Accept: text/html"| HTML["HTML page"]
@@ -41,8 +41,8 @@ Notable decisions:
 - **File-based routes** with `@react-router/fs-routes`. Loaders read content directly; the site has no forms and no mutating actions.
 - **Layered components** with a one-way dependency direction: `layout → composites → atoms → ui → lib`. `ui/` holds vendored shadcn primitives built on Base UI.
 - **Typed environment.** `@t3-oss/env-core` with `valibot` schemas. The server does not start without the required variables, and `verify:bundle` checks that no server secret reaches the client bundle.
-- **Security headers.** Each response gets a nonce-based, report-only Content Security Policy. Violation reports go to GlitchTip.
-- **Observability and experiments.** GlitchTip (Sentry SDK) for errors, OpenPanel for analytics, and GrowthBook for experiments. The GrowthBook payload is loaded on the server, so the browser never calls GrowthBook.
+- **Security headers.** Each response gets a nonce-based Content Security Policy. Violation reports go to GlitchTip.
+- **Observability and experiments.** GlitchTip (Sentry SDK) for errors, OpenPanel for analytics, and Featurevisor for experiments. Flag definitions live in the repository and compile into a local datafile, so no external flag service is called.
 
 Design and planning records live in [`openspec/`](openspec).
 

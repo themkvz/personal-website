@@ -33,7 +33,7 @@ The Home page SHALL render, in order: a display statement with supporting prose;
 
 ### Requirement: Home integrations panel names the services the site runs on
 
-The Home integrations panel SHALL present the third-party services this application integrates with, as a worked example of the site's own construction. It SHALL cover GrowthBook, OpenPanel, MDX, and GlitchTip, and for each SHALL show the service name, the moment in a page's lifecycle at which it acts, the role it plays in this application, and the consequence of that role for someone reading the site. Entries SHALL be ordered by that lifecycle moment, from before the request through to failure, so the ordering carries meaning rather than being arbitrary.
+The Home integrations panel SHALL present the third-party services and core tools this application integrates with, as a worked example of the site's own construction. It SHALL cover Featurevisor, OpenPanel, MDX, and GlitchTip, and for each SHALL show the service name, the moment in a page's lifecycle at which it acts, the role it plays in this application, and the consequence of that role for someone reading the site. Entries SHALL be ordered by that lifecycle moment, from before the request through to failure, so the ordering carries meaning rather than being arbitrary.
 
 The panel SHALL describe the integrations at the level of what they do, never at the level of how they are built: it SHALL NOT name a source file, directory, module, package, function, or configuration key. The panel SHALL be introduced by a section heading and a lead line, in the same section rhythm as the workbench and tools previews.
 
@@ -41,7 +41,7 @@ The panel SHALL be descriptive only. It SHALL NOT read a feature flag value, sen
 
 #### Scenario: All four integrations are presented
 - **WHEN** the Home integrations panel renders
-- **THEN** exactly one entry appears for each of GrowthBook, OpenPanel, MDX, and GlitchTip
+- **THEN** exactly one entry appears for each of Featurevisor, OpenPanel, MDX, and GlitchTip
 - **AND** each entry shows the service name, its lifecycle moment, its role in this application, and the consequence of that role
 - **AND** the entries appear in lifecycle order: content build, then render, then visitor action, then failure
 
@@ -51,7 +51,7 @@ The panel SHALL be descriptive only. It SHALL NOT read a feature flag value, sen
 - **AND** each entry is legible to a reader who has never seen the repository
 
 #### Scenario: Panel is inert with respect to the services
-- **WHEN** the Home page is rendered with GrowthBook, OpenPanel, and GlitchTip all unconfigured
+- **WHEN** the Home page is rendered with OpenPanel and GlitchTip unconfigured or unreachable
 - **THEN** the integrations panel renders exactly the same content as when they are configured
 - **AND** rendering the panel produces no request to any of those services and no analytics event
 
