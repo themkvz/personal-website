@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM oven/bun:1 AS base
+FROM oven/bun:1.5 AS base
 
 # Install dependencies (all, needed for build)
 FROM base AS deps
@@ -10,7 +10,7 @@ RUN --mount=type=cache,id=bun-deps,target=/root/.bun/install/cache \
   bun install --frozen-lockfile --ignore-scripts
 
 # Install production dependencies only
-FROM oven/bun:1-alpine AS prod-deps
+FROM oven/bun:1.5-alpine AS prod-deps
 WORKDIR /app
 COPY bun.lock package.json ./
 RUN --mount=type=cache,id=bun-prod-deps,target=/root/.bun/install/cache \

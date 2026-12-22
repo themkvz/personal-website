@@ -56,12 +56,11 @@ Design and planning records live in [`openspec/`](openspec).
 | Tailwind CSS | `4.3.5` | Styling with design tokens |
 | Base UI | `1.10` | Accessible primitives under `src/components/ui/` |
 | MDX + valibot | `3.1` / `1.6` | Content and frontmatter validation |
-| Biome | `2.6.12` | Lint and format |
-| Bun | `1.4.4` | Package manager and test runner (`bun.lock`) |
+| Bun | `1.5.0` | Package manager, test runner, type checker, linter and formatter (`bun.lock`, `bunfig.toml`) |
 
 ## Getting started
 
-Requires [Bun](https://bun.sh) `1.4.4`+.
+Requires [Bun](https://bun.sh) `1.5.0`+.
 
 ```bash
 bun install
@@ -78,15 +77,15 @@ The server validates its environment at startup and stops if a required variable
 | `bun run dev` | Development server |
 | `bun run build` | Production build |
 | `bun start` | Serve the production build |
-| `bun run typecheck` | React Router typegen + `tsc` |
-| `bun run lint` | Biome lint and format check (`lint:fix` applies fixes) |
-| `bun run format` | Format with Biome |
+| `bun run typecheck` | React Router typegen + `bun check` |
+| `bun run lint` | `bun fmt --check` + `bun lint` (`lint:fix` applies fixes) |
+| `bun run format` | Format with `bun fmt` |
 | `bun test` | Unit tests |
 | `bun run verify:bundle` | Fails if a server-only variable name is in `build/client` |
 | `bun run audit` | Dependency audit with the reviewed ignores |
 | `bun run doctor` | React Doctor diagnostics ([details](docs/diagnostics.md)) |
 
-Git hooks (Husky): **pre-commit** runs Biome on staged files through lint-staged; **pre-push** runs `bun run audit`.
+Git hooks (Husky): **pre-commit** runs `bun lint --fix` and `bun fmt` on staged files; **pre-push** runs `bun run audit`.
 
 ## Testing
 

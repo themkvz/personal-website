@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { tagVariants } from "~/components/atoms/tag";
-import { LANE_LABELS, LANES, type Lane } from "~/lib/lanes";
+import { type Lane, LANE_LABELS, LANES } from "~/lib/lanes";
 import { cn } from "~/lib/utils";
 import { laneHref } from "~/lib/workbench-href";
 

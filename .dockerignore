@@ -16,7 +16,7 @@ design
 docs
 tasks
 scripts
-biome.json
+bunfig.toml
 components.json
 doctor.config.json
 skills-lock.json

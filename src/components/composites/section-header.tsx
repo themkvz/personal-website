@@ -32,6 +32,7 @@ function Count({ className, ...props }: React.ComponentProps<"span">) {
 }
 
 function Title({ className, ...props }: React.ComponentProps<"h2">) {
+  // eslint-disable-next-line jsx-a11y/heading-has-content -- children arrive via props
   return <h2 className={cn("t-title-2", className)} {...props} />;
 }
 

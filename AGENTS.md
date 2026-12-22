@@ -8,7 +8,7 @@ Keep changes minimal, match existing patterns, and prefer clarity.
 - Runtime: Bun, TypeScript (strict), React 19
 - Styling: Tailwind CSS 4, shadcn/ui patterns on Base UI, tokens in `DESIGN.md`
 - Content: MDX files under `content/`, no database or CMS
-- Lint/format: Biome (2-space indent, double quotes)
+- Lint/format: Bun built-ins, configured in `bunfig.toml` (2-space indent, double quotes)
 
 ## Commands
 
@@ -19,10 +19,10 @@ Keep changes minimal, match existing patterns, and prefer clarity.
 - `bun run doctor`           React Doctor diagnostics for codebase health
 
 ### Typecheck / Lint / Format
-- `bun run typecheck`        React Router typegen + TypeScript
-- `bun run lint`             Biome lint + format checks
-- `bun run lint:fix`         Biome auto-fix
-- `bun run format`           Biome format only
+- `bun run typecheck`        React Router typegen + `bun check`
+- `bun run lint`             `bun fmt --check` + `bun lint`
+- `bun run lint:fix`         `bun lint --fix` + `bun fmt`
+- `bun run format`           `bun fmt` only
 
 ### Content
 - Add, edit, or delete a file under `content/{workbench,experience,tools,glossary}/` and rebuild — no other step is required.
@@ -37,7 +37,7 @@ Keep changes minimal, match existing patterns, and prefer clarity.
 - Example to add later: `bun run test -- <pattern>` (adjust to runner).
 
 ### Hooks
-- Husky + lint-staged runs `biome check --fix` on staged files.
+- Husky runs `bun lint --fix` and `bun fmt` on staged files.
 
 ## Repo Conventions
 
@@ -45,12 +45,12 @@ Keep changes minimal, match existing patterns, and prefer clarity.
 - Use `import type` for type-only imports.
 - Prefer path alias `~/` for app code (configured in `tsconfig.json`).
 - Group third-party imports first, then local imports.
-- Biome organizes imports automatically; avoid manual reordering.
+- `bun fmt` organizes imports automatically; avoid manual reordering.
 - Avoid default exports in shared utilities unless required by framework.
 
 ### Formatting
-- 2-space indent, double quotes, trailing commas where Biome applies.
-- Let Biome handle formatting; do not hand-style code blocks.
+- 2-space indent, double quotes, trailing commas where `bun fmt` applies.
+- Let `bun fmt` handle formatting; do not hand-style code blocks.
 - Keep JSX and Tailwind class strings readable; wrap long lists.
 - Keep files stable; avoid reformatting unrelated sections.
 
@@ -106,7 +106,7 @@ Keep changes minimal, match existing patterns, and prefer clarity.
 
 ## Tooling Rules
 
-### Biome
+### Bun lint and format
 - Enforces double quotes and 2-space indent.
 - Unused imports are warnings; remove unused code when touched.
 - Run `bun run lint:fix` before committing when possible.

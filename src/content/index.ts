@@ -10,7 +10,7 @@ import {
   type ToolFrontmatter,
   toolSchema,
 } from "~/content/schema";
-import { LANES, type Lane } from "~/lib/lanes";
+import { type Lane, LANES } from "~/lib/lanes";
 
 function slugFromPath(path: string): string {
   const file = path.split("/").pop();

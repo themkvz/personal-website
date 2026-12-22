@@ -16,18 +16,13 @@
     "flags:test": "featurevisor test --root-directory-path=./featurevisor",
     "flags:build": "featurevisor build --no-state-files --root-directory-path=./featurevisor",
     "verify:bundle": "D=${BUNDLE_DIR:-build/client}; test -d \"$D\" || { echo \"verify:bundle: $D not found\" >&2; exit 1; }; grep -rlE 'OP_CLIENT_SECRET|FINGERPRINT_SECRET|env\\.server' \"$D\" && { echo \"verify:bundle: server env identifiers found in client bundle\" >&2; exit 1; }; test $? -eq 1",
-    "typecheck": "react-router typegen && tsc",
+    "typecheck": "react-router typegen && bun check",
     "prepare": "husky",
-    "lint": "biome check .",
-    "lint:fix": "biome check --fix .",
-    "format": "biome format --write .",
+    "lint": "bun fmt --check && bun lint",
+    "lint:fix": "bun lint --no-script --fix && bun fmt",
+    "format": "bun fmt",
     "doctor": "react-doctor .",
     "audit": "bun audit --ignore GHSA-g3hv-75wg-m249 --ignore GHSA-c859-jr93-m5j4"
-  },
-  "lint-staged": {
-    "*.{ts,tsx,js,jsx,json,css,md}": [
-      "biome check --fix --no-errors-on-unmatched"
-    ]
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
@@ -57,7 +52,6 @@
     "zustand": "^5.1.1"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.12",
     "@featurevisor/cli": "^4.22.0",
     "@glitchtip/cli": "^1.1.0",
     "@mdx-js/rollup": "^3.1.1",
@@ -71,7 +65,6 @@
     "@types/react-dom": "^19.3.0",
     "@types/turndown": "^5.0.6",
     "husky": "^9.1.7",
-    "lint-staged": "^17.7.1",
     "react-doctor": "^0.9.23",
     "remark-frontmatter": "^5.0.0",
     "remark-mdx-frontmatter": "^6.0.0",

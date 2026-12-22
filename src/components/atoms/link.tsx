@@ -17,5 +17,6 @@ export function Link({ className, to, tone = "default", ...props }: LinkProps) {
     return <RouterLink to={to} className={classes} {...props} />;
   }
 
+  // eslint-disable-next-line jsx-a11y/anchor-has-content -- children arrive via props
   return <a className={classes} {...props} />;
 }

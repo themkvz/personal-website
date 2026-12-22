@@ -22,6 +22,7 @@ function Category({
 }
 
 function Title({ className, ...props }: React.ComponentProps<"h3">) {
+  // eslint-disable-next-line jsx-a11y/heading-has-content -- children arrive via props
   return <h3 className={cn("t-title-3", className)} {...props} />;
 }
 

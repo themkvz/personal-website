@@ -62,13 +62,13 @@ bun run dev          # Start dev server (http://localhost:5173)
 bun run build        # Production build
 bun start            # Run production server
 bun run typecheck    # TypeScript type checking
-bun run lint         # Check with Biome linter
+bun run lint         # Check format and lint with Bun
 bun run lint:fix     # Auto-fix lint issues
-bun run format       # Format with Biome
+bun run format       # Format with Bun
 bun run doctor       # React Doctor diagnostics
 ```
 
-Pre-commit hook (Husky + lint-staged) runs Biome on staged files automatically.
+Pre-commit hook (Husky) runs `bun lint --fix` and `bun fmt` on staged files automatically.
 
 ## Architecture
 
@@ -83,7 +83,7 @@ A personal workbench — notes, decisions, investigations, references, and small
 - **Validation:** `valibot` for content frontmatter and env vars
 - **State:** Zustand for client-side theme state, `localStorage` for persistence
 - **Experiments:** GrowthBook payload loaded in the root loader and shared through `GrowthBookProvider`; assignments reported to OpenPanel
-- **Linter/Formatter:** Biome (double quotes, 2-space indent)
+- **Linter/Formatter/Type checker:** Bun built-ins (`bun lint`, `bun fmt`, `bun check`), configured in `bunfig.toml`
 - **Icons:** Lucide React
 
 ### Key Directories

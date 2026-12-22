@@ -81,8 +81,8 @@ function Field({
   ...props
 }: React.ComponentProps<"div"> & VariantProps<typeof fieldVariants>) {
   return (
-    // biome-ignore lint/a11y/useSemanticElements: The semantic element is determined by the presence of a fieldset ancestor, which is not guaranteed.
     <div
+      // eslint-disable-next-line jsx-a11y/prefer-tag-over-role -- The semantic element is determined by the presence of a fieldset ancestor, which is not guaranteed.
       role="group"
       data-slot="field"
       data-orientation={orientation}
@@ -210,7 +210,7 @@ function FieldError({
       <ul className="ml-4 flex list-disc flex-col gap-1">
         {uniqueErrors.map(
           (error, index) =>
-            // biome-ignore lint/suspicious/noArrayIndexKey: The list of errors is not expected to change dynamically, so using the index as a key is acceptable in this case.
+            // eslint-disable-next-line react/no-array-index-key -- The list of errors is not expected to change dynamically, so using the index as a key is acceptable in this case.
             error?.message && <li key={index}>{error.message}</li>,
         )}
       </ul>

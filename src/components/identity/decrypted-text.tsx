@@ -233,7 +233,7 @@ export function DecryptedText({
 
           return (
             <span
-              // biome-ignore lint/suspicious/noArrayIndexKey: all fine here
+              // eslint-disable-next-line react/no-array-index-key -- all fine here
               key={index}
               className={isRevealedOrDone ? className : encryptedClassName}
             >
