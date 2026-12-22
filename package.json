@@ -10,8 +10,8 @@
   "scripts": {
     "build": "bun run flags:build && react-router build",
     "build:sourcemaps": "bun run flags:build && SOURCEMAPS=1 react-router build",
-    "dev": "react-router dev",
-    "start": "react-router-serve ./build/server/index.js",
+    "dev": "bun --bun react-router dev",
+    "start": "NODE_ENV=production bun server.ts",
     "flags:lint": "featurevisor lint --root-directory-path=./featurevisor",
     "flags:test": "featurevisor test --root-directory-path=./featurevisor",
     "flags:build": "featurevisor build --no-state-files --root-directory-path=./featurevisor",
@@ -34,7 +34,6 @@
     "@openpanel/sdk": "^1.4.0",
     "@openpanel/web": "^1.5.0",
     "@react-router/node": "8.5.5",
-    "@react-router/serve": "8.5.5",
     "@sentry/react-router": "^11.29.0",
     "@t3-oss/env-core": "^0.13.11",
     "@uidotdev/usehooks": "^2.4.1",

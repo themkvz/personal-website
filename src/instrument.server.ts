@@ -6,12 +6,11 @@ import {
   withoutSessions,
 } from "~/lib/glitchtip/options";
 
-// ponytail: Sentry.init runs when this module loads, not before `react-router`
-// resolves — later than the `NODE_OPTIONS='--import'` loader Sentry docs
-// recommend. Sentry's HTTP auto-instrumentation may miss spans from modules
-// already resolved by then. Upgrade path if span gaps show up: move this file
-// to a root instrument.server.mjs loaded via NODE_OPTIONS, reading
-// process.env directly instead of the validated env module.
+// ponytail: Sentry.init runs when this module loads, after `server.ts` has
+// started Bun. Bun has no `--import` hook, so Sentry's HTTP auto-instrumentation
+// may miss spans from modules already resolved. Request isolation lives in
+// server.ts. Upgrade path if span gaps show up: `bun --preload @sentry/bun/import`
+// (adds @sentry/bun), reading process.env directly instead of the validated env module.
 Sentry.init({
   ...SENTRY_10_DEFAULTS,
   dsn: env.VITE_GLITCHTIP_DSN,

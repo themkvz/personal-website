@@ -27,7 +27,7 @@ export function loader({ params, context }: Route.LoaderArgs) {
 
   // Fire-and-forget: analytics must never delay the document or hold a 404
   // open. The SDK swallows its own transport failures, so nothing can reject
-  // here, and `react-router-serve` outlives the request that started the POST.
+  // here, and the `server.ts` process outlives the request that started the POST.
   if (!artifact) {
     void analytics.track(TRACK_EVENTS.ARTIFACT_NOT_FOUND, {
       slug: params.slug,

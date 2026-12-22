@@ -25,7 +25,7 @@ The image build SHALL succeed from a clean checkout with no `.env` file present.
 
 ### Requirement: Minimal runtime image
 
-The published image SHALL contain only what is needed to serve the built application: the production dependency tree, the build output, and the package manifest. Build-time tooling, development dependencies, source files, and planning artifacts SHALL NOT be present in the final image.
+The published image SHALL contain only what is needed to serve the built application: the production dependency tree, the build output, the package manifest, and the server entry file `server.ts`. Build-time tooling, development dependencies, source files, and planning artifacts SHALL NOT be present in the final image.
 
 #### Scenario: Development dependencies are absent
 - **WHEN** the final image filesystem is inspected

@@ -40,7 +40,10 @@ Deploy the output of `bun run build` and start it with `bun start`:
 ```
 ├── package.json
 ├── bun.lock
+├── server.ts      # Bun.serve entry point
 ├── build/
 │   ├── client/    # Static assets
 │   └── server/    # Server-side code
 ```
+
+`server.ts` does not compress responses. Run it behind a reverse proxy or CDN that compresses them.

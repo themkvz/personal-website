@@ -56,7 +56,7 @@ Design and planning records live in [`openspec/`](openspec).
 | Tailwind CSS | `4.3.5` | Styling with design tokens |
 | Base UI | `1.10` | Accessible primitives under `src/components/ui/` |
 | MDX + valibot | `3.1` / `1.6` | Content and frontmatter validation |
-| Bun | `1.5.0` | Package manager, test runner, type checker, linter and formatter (`bun.lock`, `bunfig.toml`) |
+| Bun | `1.5.0` | Runtime, package manager, test runner, type checker, linter and formatter (`bun.lock`, `bunfig.toml`) |
 
 ## Getting started
 
