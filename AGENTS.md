@@ -37,7 +37,7 @@ Keep changes minimal, match existing patterns, and prefer clarity.
 - Example to add later: `bun run test -- <pattern>` (adjust to runner).
 
 ### Hooks
-- Husky runs `bun lint --fix` and `bun fmt` on staged files.
+- Lefthook (`lefthook.yml`) runs `bun lint --fix` and `bun fmt` on staged files.
 
 ## Repo Conventions
 

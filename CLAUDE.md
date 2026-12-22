@@ -68,7 +68,7 @@ bun run format       # Format with Bun
 bun run doctor       # React Doctor diagnostics
 ```
 
-Pre-commit hook (Husky) runs `bun lint --fix` and `bun fmt` on staged files automatically.
+Pre-commit hook (Lefthook) runs `bun lint --fix` and `bun fmt` on staged files automatically.
 
 ## Architecture
 

@@ -85,7 +85,7 @@ The server validates its environment at startup and stops if a required variable
 | `bun run audit` | Dependency audit with the reviewed ignores |
 | `bun run doctor` | React Doctor diagnostics ([details](docs/diagnostics.md)) |
 
-Git hooks (Husky): **pre-commit** runs `bun lint --fix` and `bun fmt` on staged files; **pre-push** runs `bun run audit`.
+Git hooks (Lefthook, `lefthook.yml`): **pre-commit** runs `bun lint --fix` and `bun fmt` on staged files; **pre-push** runs `bun run audit`.
 
 ## Testing
 

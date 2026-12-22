@@ -1,0 +1,9 @@
+pre-commit:
+  jobs:
+    - name: lint and format
+      run: bun lint --no-script --staged --fix && bun fmt --staged
+
+pre-push:
+  jobs:
+    - name: audit
+      run: bun run audit
