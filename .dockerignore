@@ -21,8 +21,6 @@ components.json
 doctor.config.json
 skills-lock.json
 .claude
-.github
 .agents
-.gemini
 .idea
 .DS_Store
