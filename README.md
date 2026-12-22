@@ -50,13 +50,13 @@ Design and planning records live in [`openspec/`](openspec).
 
 | Tool | Version | Role |
 | --- | --- | --- |
-| React Router | `8.4.0` | Framework mode, SSR, file-based routes |
+| React Router | `8.5.5` | Framework mode, SSR, file-based routes |
 | React | `19.3` | UI |
-| TypeScript | `7.0.2` | Strict type checks |
-| Tailwind CSS | `4.3.3` | Styling with design tokens |
-| Base UI | `1.8` | Accessible primitives under `src/components/ui/` |
-| MDX + valibot | `3.1` / `1.4` | Content and frontmatter validation |
-| Biome | `2.5.14` | Lint and format |
+| TypeScript | `7.1.2` | Strict type checks |
+| Tailwind CSS | `4.3.5` | Styling with design tokens |
+| Base UI | `1.10` | Accessible primitives under `src/components/ui/` |
+| MDX + valibot | `3.1` / `1.6` | Content and frontmatter validation |
+| Biome | `2.6.12` | Lint and format |
 | Bun | `1.4.4` | Package manager and test runner (`bun.lock`) |
 
 ## Getting started
