@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
-import { buildReportOnlyCsp } from "./csp";
+import { buildCsp } from "./csp";
 
-const policy = buildReportOnlyCsp({
+const policy = buildCsp({
   nonce: "abc-123",
   opApiOrigin: "https://openpanel.example.com",
   glitchtip: {

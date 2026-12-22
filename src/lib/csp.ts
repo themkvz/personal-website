@@ -1,6 +1,6 @@
 import type { GlitchtipDsn } from "~/lib/glitchtip/dsn";
 
-export function buildReportOnlyCsp({
+export function buildCsp({
   nonce,
   opApiOrigin,
   glitchtip,

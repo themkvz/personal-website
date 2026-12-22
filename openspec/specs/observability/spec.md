@@ -92,19 +92,19 @@ The application SHALL NOT emit session or session-aggregate envelopes from eithe
 - **WHEN** the server handles an incoming HTTP request in production
 - **THEN** no session-aggregate envelope is sent for it
 
-### Requirement: Document responses carry a report-only content security policy
+### Requirement: Document responses carry an enforcing content security policy
 
-Every HTML document response SHALL include a `Content-Security-Policy-Report-Only` header. The policy SHALL be report-only: it SHALL NOT be sent as an enforcing `Content-Security-Policy` header, and no resource the site loads may be blocked by it. The policy SHALL declare a reporting destination so that violations are collected centrally.
+Every HTML document response SHALL include an enforcing `Content-Security-Policy` header. The policy SHALL permit every resource the site itself loads. The policy SHALL declare a reporting destination so that violations are collected centrally.
 
-#### Scenario: Policy is advisory, not enforcing
+#### Scenario: Policy is enforced without breaking the site
 
 - **WHEN** any page is loaded
-- **THEN** the response carries `Content-Security-Policy-Report-Only` and no `Content-Security-Policy` header, and the page renders, styles, fonts, theme switching, and analytics all behave exactly as they did before the policy existed
+- **THEN** the response carries `Content-Security-Policy`, and rendering, styles, fonts, theme switching, and analytics work with no violations
 
 #### Scenario: Violation is reported
 
 - **WHEN** the browser loads a resource the policy does not permit
-- **THEN** the resource still loads, and the browser posts a violation report to the configured reporting destination
+- **THEN** the browser blocks the resource and posts a violation report to the configured reporting destination
 
 #### Scenario: Non-document responses
 

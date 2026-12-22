@@ -13,7 +13,7 @@ import type {
 import { ServerRouter } from "react-router";
 import { NonceContext } from "~/context/nonce";
 import { env } from "~/env.server";
-import { buildReportOnlyCsp } from "~/lib/csp";
+import { buildCsp } from "~/lib/csp";
 import { parseGlitchtipDsn } from "~/lib/glitchtip/dsn";
 import { isClientError } from "~/lib/glitchtip/errors";
 import { acceptsMarkdown, pageMarkdown } from "~/lib/markdown.server";
@@ -47,8 +47,8 @@ export default function handleRequest(
   // Set before the HEAD branch so every document response carries the policy.
   const nonce = crypto.randomUUID();
   responseHeaders.set(
-    "Content-Security-Policy-Report-Only",
-    buildReportOnlyCsp({ nonce, opApiOrigin, glitchtip }),
+    "Content-Security-Policy",
+    buildCsp({ nonce, opApiOrigin, glitchtip }),
   );
   // No `includeSubDomains`: the openpanel and glitchtip subdomains are separate services.
   responseHeaders.set("Strict-Transport-Security", "max-age=31536000");
