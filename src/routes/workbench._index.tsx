@@ -8,7 +8,7 @@ import { StateFilter } from "~/components/composites/state-filter";
 import { Container } from "~/components/layout/container";
 import { Section } from "~/components/layout/section";
 import { Workbench } from "~/constants";
-import { artifacts } from "~/content";
+import { artifacts, termSlugs } from "~/content/published.server";
 import { isLane, LANE_LABELS } from "~/lib/lanes";
 import { pageMeta } from "~/lib/meta";
 import { artifactHref } from "~/lib/workbench-href";
@@ -19,7 +19,14 @@ export function loader({ request }: Route.LoaderArgs) {
   const laneParam = url.searchParams.get("l");
   const lane = isLane(laneParam) ? laneParam : undefined;
 
-  return { lane };
+  return {
+    lane,
+    filtered: lane
+      ? artifacts.filter((artifact) => artifact.lane === lane)
+      : artifacts,
+    latest: artifacts.at(0),
+    termSlugs,
+  };
 }
 
 export const meta: Route.MetaFunction = () =>
@@ -32,11 +39,7 @@ export const meta: Route.MetaFunction = () =>
 export default function WorkbenchIndexRoute({
   loaderData,
 }: Route.ComponentProps) {
-  const { lane } = loaderData;
-  const filtered = lane
-    ? artifacts.filter((artifact) => artifact.lane === lane)
-    : artifacts;
-  const latest = artifacts[0];
+  const { lane, filtered, latest, termSlugs } = loaderData;
 
   return (
     <>
@@ -99,7 +102,11 @@ export default function WorkbenchIndexRoute({
           ) : (
             <div className="flex flex-col divide-y divide-border border-t border-border">
               {filtered.map((artifact) => (
-                <ArtifactRow key={artifact.slug} artifact={artifact} />
+                <ArtifactRow
+                  key={artifact.slug}
+                  artifact={artifact}
+                  termSlugs={termSlugs}
+                />
               ))}
             </div>
           )}

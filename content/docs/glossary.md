@@ -5,7 +5,7 @@ One MDX file per term: the site's definitional pages.
 - **Location:** `content/glossary/<slug>.mdx`
 - **Slug:** the filename without `.mdx`. It is the URL: `/glossary/<slug>`.
 - **Schema:** `glossarySchema` in `src/content/schema.ts`
-- **Index:** `terms` in `src/content/index.ts`
+- **Index:** `terms` in `src/content/published.server.ts`
 - **Template:** `content/templates/glossary.mdx`
 
 ## Frontmatter

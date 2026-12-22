@@ -10,8 +10,8 @@ import { JsonLd } from "~/components/layout/json-ld";
 import { Prose } from "~/components/layout/prose";
 import { Section } from "~/components/layout/section";
 import { Site, Workbench } from "~/constants";
-import { artifacts } from "~/content";
 import { artifactHtml } from "~/content/bodies.server";
+import { artifacts, termSlugs } from "~/content/published.server";
 import { relatedArtifacts } from "~/content/related";
 import { userContext } from "~/context/user";
 import { formatDate } from "~/lib/format-date";
@@ -39,7 +39,7 @@ export function loader({ params, context }: Route.LoaderArgs) {
     ({ slug, title, lane, summary }) => ({ slug, title, lane, summary }),
   );
 
-  return { artifact, related, html: artifactHtml[artifact.slug] };
+  return { artifact, related, termSlugs, html: artifactHtml[artifact.slug] };
 }
 
 export const meta: Route.MetaFunction = ({ loaderData }) => {
@@ -65,7 +65,7 @@ export const meta: Route.MetaFunction = ({ loaderData }) => {
 };
 
 export default function ArtifactRoute({ loaderData }: Route.ComponentProps) {
-  const { artifact, related, html } = loaderData;
+  const { artifact, related, termSlugs, html } = loaderData;
   const url = `${Site.baseUrl}${artifactHref(artifact.slug)}`;
 
   return (
@@ -135,7 +135,7 @@ export default function ArtifactRoute({ loaderData }: Route.ComponentProps) {
 
         <div className="flex flex-wrap items-center justify-between gap-4">
           {artifact.topics && artifact.topics.length > 0 && (
-            <TopicChips topics={artifact.topics} />
+            <TopicChips topics={artifact.topics} termSlugs={termSlugs} />
           )}
           <Link to="/workbench">Back to the Workbench</Link>
         </div>

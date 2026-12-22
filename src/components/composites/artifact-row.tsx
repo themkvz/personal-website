@@ -6,7 +6,13 @@ import type { Artifact } from "~/content";
 import { artifactHref } from "~/lib/workbench-href";
 
 /** One filed entry in the workbench index: lane, copy, topics, affordance. */
-export function ArtifactRow({ artifact }: { artifact: Artifact }) {
+export function ArtifactRow({
+  artifact,
+  termSlugs,
+}: {
+  artifact: Artifact;
+  termSlugs: Set<string>;
+}) {
   return (
     <article className="grid grid-cols-1 items-start gap-4 py-6 lg:grid-cols-[170px_1fr_190px_auto] lg:gap-8">
       <LaneMarker lane={artifact.lane} className="lg:pt-1" />
@@ -23,7 +29,11 @@ export function ArtifactRow({ artifact }: { artifact: Artifact }) {
         <p className="t-body-sm text-muted-foreground">{artifact.summary}</p>
       </div>
 
-      <TopicChips topics={artifact.topics ?? []} className="lg:justify-end" />
+      <TopicChips
+        topics={artifact.topics ?? []}
+        termSlugs={termSlugs}
+        className="lg:justify-end"
+      />
 
       <Link
         to={artifactHref(artifact.slug)}

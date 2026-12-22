@@ -1,5 +1,5 @@
 import { PUBLIC_PAGES, Site } from "~/constants";
-import { artifacts, terms } from "~/content";
+import { artifacts, terms } from "~/content/published.server";
 import { artifactHref, glossaryHref } from "~/lib/workbench-href";
 
 export function loader() {

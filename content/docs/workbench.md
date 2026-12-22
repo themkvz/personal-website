@@ -5,7 +5,7 @@ Notes, investigations, decisions, and reference lists. One MDX file per artifact
 - **Location:** `content/workbench/<slug>.mdx`
 - **Slug:** the filename without `.mdx`. It is the URL: `/workbench/<slug>`.
 - **Schema:** `artifactSchema` in `src/content/schema.ts`
-- **Index:** `artifacts` in `src/content/index.ts`
+- **Index:** `artifacts` in `src/content/published.server.ts`
 - **Template:** `content/templates/workbench.mdx`
 
 ## Frontmatter

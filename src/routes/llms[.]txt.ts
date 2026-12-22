@@ -1,5 +1,6 @@
 import { Discovery, Home, PUBLIC_PAGES, Site } from "~/constants";
-import { artifacts, terms, tools } from "~/content";
+import { tools } from "~/content";
+import { artifacts, terms } from "~/content/published.server";
 import { text } from "~/lib/text-response";
 import { artifactHref, glossaryHref } from "~/lib/workbench-href";
 

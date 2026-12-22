@@ -1,15 +1,16 @@
 import { Link } from "react-router";
 import { CodeChip } from "~/components/atoms/code-chip";
-import { termSlugs } from "~/content";
 import { cn } from "~/lib/utils";
 import { glossaryHref } from "~/lib/workbench-href";
 
 /** Topic chips; a topic with a published glossary term links to it. */
 export function TopicChips({
   topics,
+  termSlugs,
   className,
 }: {
   topics: string[];
+  termSlugs: Set<string>;
   className?: string;
 }) {
   return (

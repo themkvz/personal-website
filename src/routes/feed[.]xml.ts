@@ -1,5 +1,5 @@
 import { Site } from "~/constants";
-import { artifacts } from "~/content";
+import { artifacts } from "~/content/published.server";
 import { artifactHref } from "~/lib/workbench-href";
 
 function escapeXml(value: string): string {

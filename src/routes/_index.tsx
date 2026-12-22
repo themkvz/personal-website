@@ -13,7 +13,8 @@ import { Container } from "~/components/layout/container";
 import { JsonLd } from "~/components/layout/json-ld";
 import { Section } from "~/components/layout/section";
 import { Home, Nav, Site, Tools as ToolsCopy } from "~/constants";
-import { artifacts, tools } from "~/content";
+import { tools } from "~/content";
+import { artifacts } from "~/content/published.server";
 import {
   EXPERIMENTS,
   useExperimentValue,
@@ -42,7 +43,7 @@ export const meta: Route.MetaFunction = () =>
     path: "/",
   });
 
-function getWorkbenchPreview() {
+export function loader() {
   const featured =
     artifacts
       .filter((artifact) => artifact.featured)
@@ -66,8 +67,8 @@ function getWorkbenchPreview() {
   return { featured, secondary };
 }
 
-export default function HomeRoute() {
-  const { featured, secondary } = getWorkbenchPreview();
+export default function HomeRoute({ loaderData }: Route.ComponentProps) {
+  const { featured, secondary } = loaderData;
   const track = useTrack();
   const primaryCta = useExperimentValue(EXPERIMENTS.HERO_PRIMARY_CTA);
 

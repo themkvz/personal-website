@@ -1,5 +1,5 @@
 import { Discovery, Home, Site } from "~/constants";
-import { artifacts } from "~/content";
+import { artifacts } from "~/content/published.server";
 import { text } from "~/lib/text-response";
 
 /**

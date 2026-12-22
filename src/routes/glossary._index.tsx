@@ -5,7 +5,7 @@ import { Container } from "~/components/layout/container";
 import { JsonLd } from "~/components/layout/json-ld";
 import { Section } from "~/components/layout/section";
 import { Glossary, Site } from "~/constants";
-import { terms } from "~/content";
+import { terms } from "~/content/published.server";
 import { pageMeta } from "~/lib/meta";
 import { glossaryHref } from "~/lib/workbench-href";
 import type { Route } from "./+types/glossary._index";
@@ -17,7 +17,15 @@ export const meta: Route.MetaFunction = () =>
     path: "/glossary",
   });
 
-export default function GlossaryIndexRoute() {
+export function loader() {
+  return { terms };
+}
+
+export default function GlossaryIndexRoute({
+  loaderData,
+}: Route.ComponentProps) {
+  const { terms } = loaderData;
+
   return (
     <>
       <Section>
