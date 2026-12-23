@@ -147,7 +147,10 @@ export default function ArtifactRoute({ loaderData }: Route.ComponentProps) {
               aria-labelledby="related-notes"
               className="flex flex-col gap-4"
             >
-              <h2 id="related-notes" className="t-label text-muted-foreground">
+              <h2
+                id="related-notes"
+                className="t-label text-muted-foreground uppercase"
+              >
                 {Workbench.relatedLabel}
               </h2>
               <ul className="flex flex-col gap-5">

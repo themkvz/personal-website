@@ -44,7 +44,7 @@ export default function WorkbenchIndexRoute({
   return (
     <>
       <Section>
-        <Container className="flex flex-col gap-24 lg:flex-row lg:items-start lg:justify-between">
+        <Container className="flex flex-col gap-12 lg:flex-row lg:items-start lg:justify-between">
           <div className="flex max-w-[780px] flex-col gap-8">
             <Overline>{Workbench.eyebrow}</Overline>
             <h1 className="t-display-xl whitespace-pre-line">
@@ -63,7 +63,7 @@ export default function WorkbenchIndexRoute({
             </div>
           </div>
 
-          <LaneGuide className="w-full lg:w-[420px] lg:shrink-0" />
+          <LaneGuide className="w-full lg:w-[360px] xl:w-[420px] lg:shrink-0" />
         </Container>
       </Section>
 

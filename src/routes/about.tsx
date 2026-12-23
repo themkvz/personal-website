@@ -49,7 +49,7 @@ export default function AboutRoute({ loaderData }: Route.ComponentProps) {
   return (
     <>
       <Section>
-        <Container className="flex flex-col gap-24 lg:flex-row lg:items-start lg:justify-between">
+        <Container className="flex flex-col gap-12 lg:flex-row lg:items-start lg:justify-between">
           <div className="flex max-w-[780px] flex-col gap-8">
             <Overline>{About.eyebrow}</Overline>
             <h1 className="t-display-xl whitespace-pre-line">{About.title}</h1>
@@ -71,7 +71,7 @@ export default function AboutRoute({ loaderData }: Route.ComponentProps) {
             </div>
           </div>
 
-          <Surface className="w-full gap-6 p-8 lg:w-[420px] lg:shrink-0">
+          <Surface className="w-full gap-6 p-8 lg:w-[360px] xl:w-[420px] lg:shrink-0">
             <Overline>{About.practiceLabel}</Overline>
             <p className="t-display-sm text-foreground">
               {About.practiceHeading}
@@ -179,14 +179,16 @@ export default function AboutRoute({ loaderData }: Route.ComponentProps) {
               return (
                 <article
                   key={entry.slug}
-                  className="grid grid-cols-1 items-start gap-4 py-7 lg:grid-cols-[110px_300px_1fr_auto] lg:gap-12"
+                  className="relative grid grid-cols-1 items-start gap-4 py-7 lg:grid-cols-[110px_300px_1fr_auto] lg:gap-12"
                 >
                   <p className="font-mono text-xs tracking-[0.6px] text-muted-foreground">
                     {formatPeriod(entry.startDate, entry.endDate)}
                   </p>
 
                   <div className="flex flex-col gap-2">
-                    <h3 className="t-display-sm">{entry.organisation}</h3>
+                    <h3 className="t-display-sm text-wrap">
+                      {entry.organisation}
+                    </h3>
                     <Overline>{entry.role.toUpperCase()}</Overline>
                   </div>
 
@@ -208,8 +210,9 @@ export default function AboutRoute({ loaderData }: Route.ComponentProps) {
                       target="_blank"
                       rel="noreferrer"
                       aria-label={`${entry.organisation} website`}
+                      className="absolute top-5 right-0 -m-2 p-2 text-muted-foreground transition-colors hover:text-foreground lg:static"
                     >
-                      <ArrowUpRight className="size-4.5 text-muted-foreground" />
+                      <ArrowUpRight className="size-4.5" />
                     </a>
                   ) : (
                     <span />
@@ -222,7 +225,7 @@ export default function AboutRoute({ loaderData }: Route.ComponentProps) {
       </Section>
 
       <Section tone="accent" className="border-t border-border">
-        <Container className="flex flex-col gap-24 lg:flex-row lg:items-start lg:justify-between">
+        <Container className="flex flex-col gap-12 lg:flex-row lg:items-start lg:justify-between">
           <div className="flex max-w-[760px] flex-col gap-6">
             <Overline className="text-accent-foreground">
               {About.contactEyebrow}
@@ -246,7 +249,7 @@ export default function AboutRoute({ loaderData }: Route.ComponentProps) {
             </div>
           </div>
 
-          <Surface className="w-full gap-4 p-8 lg:w-[440px] lg:shrink-0">
+          <Surface className="w-full gap-4 p-8 lg:w-[360px] xl:w-[440px] lg:shrink-0">
             <Overline>{About.elsewhereLabel}</Overline>
             {About.elsewhere.map((entry) => {
               const Icon = SOCIAL_ICONS[entry.icon];

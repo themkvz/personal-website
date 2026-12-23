@@ -15,7 +15,7 @@ export function StateFilter({
   return (
     <div
       className={cn(
-        "inline-flex gap-0.5 rounded-sm border border-border p-0.5",
+        "inline-flex flex-wrap gap-0.5 rounded-sm border border-border p-0.5",
         className,
       )}
     >

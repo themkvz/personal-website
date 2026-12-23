@@ -96,7 +96,7 @@ export default function HomeRoute({ loaderData }: Route.ComponentProps) {
       />
 
       <Section>
-        <Container className="flex flex-col gap-24 lg:flex-row lg:items-start lg:justify-between">
+        <Container className="flex flex-col gap-12 lg:flex-row lg:items-start lg:justify-between">
           <div className="flex max-w-[780px] flex-col gap-8">
             <Overline>{Home.eyebrow}</Overline>
             <p className="t-display-xl whitespace-pre-line">
@@ -127,7 +127,7 @@ export default function HomeRoute({ loaderData }: Route.ComponentProps) {
             </div>
           </div>
 
-          <Surface className="w-full gap-6 p-8 lg:w-[420px] lg:shrink-0">
+          <Surface className="w-full gap-6 p-8 lg:w-[360px] xl:w-[420px] lg:shrink-0">
             <div className="flex flex-col gap-3">
               <Overline>{Home.profileLabel}</Overline>
               <h1 className="t-display-sm text-foreground">
@@ -183,7 +183,7 @@ export default function HomeRoute({ loaderData }: Route.ComponentProps) {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-24 lg:grid-cols-[760px_1fr]">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-[2fr_1fr] xl:gap-24">
             {featured && (
               <article className="flex flex-col gap-6">
                 <div className="flex items-center justify-between gap-4">

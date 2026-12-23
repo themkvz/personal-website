@@ -30,7 +30,7 @@ export function Nav() {
                 cn(
                   "t-label",
                   isActive
-                    ? "relative text-foreground before:absolute before:-left-3 before:top-1/2 before:-translate-y-1/2 before:size-1 before:rounded-full before:bg-accent-foreground before:animate-ping before:animation-duration-[2s]"
+                    ? "relative text-foreground before:absolute before:-left-3 before:top-1/2 before:-translate-y-1/2 before:size-1 before:rounded-full before:bg-accent-foreground motion-safe:before:animate-ping before:animation-duration-[2s]"
                     : "text-muted-foreground hover:text-foreground",
                 )
               }
@@ -40,7 +40,7 @@ export function Nav() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-1">
+        <div className="-mr-2 flex items-center gap-1">
           <ThemeToggle />
           <div className="md:hidden">
             <MobileNav />

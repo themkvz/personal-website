@@ -6,7 +6,7 @@ This document is the **code-side** source of truth: tokens, type roles, layout, 
 
 Adding a token, a type role, or a component means updating this file in the same commit. A value that lives only in a component is a bug.
 
-> **Status:** the redesign in `openspec/changes/redesign-workbench-site/` has landed. This document describes the shipped system.
+> **Status:** the redesign in `openspec/changes/archive/2026-09-05-redesign-workbench-site/` has landed. This document describes the shipped system.
 
 ---
 
@@ -145,6 +145,8 @@ Applied globally, so page content does not restate the scale:
 | nav, label, overline | `t-label` |
 | `code`, `pre` | `t-code` |
 
+Inside `Prose`, headings sit one role lower (`h2` → `t-title-2`, `h3` → `t-title-3`) so they stay below the `t-display-lg` page title at every width.
+
 Below the `sm` breakpoint, display roles step down to **40px**. Nothing else in the scale changes responsively.
 
 ---
@@ -276,7 +278,7 @@ Nothing below `layout` imports from `~/content` or from React Router's data hook
 | `Overline` | `t-label`, muted |
 | `MetaStamp` | `t-meta`, muted, renders `<time>` |
 | `Tag` | one per work state · dot + label, `cva` lane variants |
-| `CodeChip` | `t-code`, `r-xs` |
+| `CodeChip` | `t-code`, `r-xs`, hairline border so it reads on muted sections |
 | `Kbd` | keyboard-key glyph |
 | `Link` | renders an `<a>`, or a router `<Link>` when given a `to` prop |
 | `IconButton` | bordered square icon control |
@@ -329,7 +331,7 @@ Every published item provides at least one of: **evidence** (something built), *
 Non-negotiable, and not subject to the simplification rules elsewhere in the repo:
 
 - Text and controls meet **WCAG AA** contrast against their background **in both modes**.
-- Every interactive element is keyboard reachable, in document order, with a **visible focus indicator** drawn from `--ring`.
+- Every interactive element is keyboard reachable, in document order, with a **visible focus indicator** drawn from `--ring` (2px outline, 2px offset, set globally in `src/app.css`).
 - Navigation is real `<a href>`; every destination works with JavaScript disabled.
 - Primary page content is present in the server-rendered HTML before any client JavaScript runs.
 - Colour is never the only carrier of meaning — every lane tag pairs its hue with a text label.

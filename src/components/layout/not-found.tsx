@@ -17,7 +17,7 @@ export function NotFound() {
 
   return (
     <Section>
-      <Container className="min-h-[60svh] flex flex-col gap-24 lg:flex-row lg:items-center lg:justify-between">
+      <Container className="min-h-[60svh] flex flex-col gap-12 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-col gap-4">
           <Overline>{NotFoundCopy.overline}</Overline>
           <p aria-hidden="true" className="flex items-center">

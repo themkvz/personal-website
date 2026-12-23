@@ -23,13 +23,16 @@ export function Footer() {
             </span>
           )}
         </span>
-        <nav aria-label="Footer" className="flex flex-wrap items-center gap-2">
+        <nav
+          aria-label="Footer"
+          className="flex flex-wrap items-center gap-x-4 gap-y-2 sm:gap-2"
+        >
           {NavData.footerLinks.map(({ to, label }, index) => (
             <Fragment key={to}>
               {index > 0 && (
                 <span
                   aria-hidden="true"
-                  className="t-label text-muted-foreground"
+                  className="t-label hidden text-muted-foreground sm:inline"
                 >
                   ·
                 </span>

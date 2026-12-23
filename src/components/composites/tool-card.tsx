@@ -38,7 +38,10 @@ function Description({ className, ...props }: React.ComponentProps<"p">) {
 function Meta({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
-      className={cn("mt-auto flex items-center justify-between", className)}
+      className={cn(
+        "mt-auto flex pt-3 items-center justify-between",
+        className,
+      )}
       {...props}
     />
   );

@@ -108,7 +108,7 @@ export default function GlossaryTermRoute({
         <div className="flex flex-col gap-6">
           {relatedTerms.length > 0 && (
             <div className="flex flex-col gap-2">
-              <p className="t-label text-muted-foreground">
+              <p className="t-label text-muted-foreground uppercase">
                 {Glossary.relatedLabel}
               </p>
               <div className="flex flex-wrap gap-x-4 gap-y-2">
@@ -123,7 +123,7 @@ export default function GlossaryTermRoute({
 
           {usedInArtifacts.length > 0 && (
             <div className="flex flex-col gap-2">
-              <p className="t-label text-muted-foreground">
+              <p className="t-label text-muted-foreground uppercase">
                 {Glossary.usedInLabel}
               </p>
               <div className="flex flex-wrap gap-x-4 gap-y-2">
