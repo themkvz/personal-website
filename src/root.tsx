@@ -50,6 +50,7 @@ export const links: Route.LinksFunction = () => [
   { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
   { rel: "manifest", href: "/site.webmanifest" },
   { rel: "author", href: "/humans.txt" },
+  { rel: "describedby", type: "text/plain", href: "/llms.txt" },
   {
     rel: "alternate",
     type: "application/rss+xml",

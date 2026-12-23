@@ -1,4 +1,4 @@
-import { data } from "react-router";
+import { data, Link as RouterLink } from "react-router";
 import { Link } from "~/components/atoms/link";
 import { MetaStamp } from "~/components/atoms/meta-stamp";
 import { Rule } from "~/components/atoms/rule";
@@ -115,13 +115,20 @@ export default function ArtifactRoute({ loaderData }: Route.ComponentProps) {
           </Breadcrumb.Crumb>
         </Breadcrumb>
 
-        <div className="flex items-center gap-3">
-          <Tag lane={artifact.lane}>{artifact.lane.toUpperCase()}</Tag>
+        {/* The explicit spaces keep these apart in the Markdown rendering. */}
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <Tag lane={artifact.lane}>{artifact.lane.toUpperCase()}</Tag>{" "}
           <MetaStamp dateTime={artifact.publishedAt}>
             {formatDate(artifact.publishedAt)}
             {artifact.updatedAt &&
               ` · UPDATED ${formatDate(artifact.updatedAt)}`}
-          </MetaStamp>
+          </MetaStamp>{" "}
+          <RouterLink
+            to="/about"
+            className="t-meta text-muted-foreground underline-offset-4 hover:underline"
+          >
+            By {Site.ownerName}
+          </RouterLink>
         </div>
 
         <h1 className="t-display-lg">{artifact.title}</h1>

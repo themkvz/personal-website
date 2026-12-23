@@ -62,7 +62,7 @@ The home page `Person` SHALL carry the owner's name, the site URL, the job title
 
 The About page `ProfilePage` SHALL carry the page's canonical URL and a `mainEntity` that is a `Person` with the owner's name, the site URL, the page's lead as `description`, and the same `sameAs` list as the home page `Person`.
 
-Each artifact `Article` SHALL carry the headline, the description, the publication date, the updated date when present, an `author` that is a `Person` with the owner's name and the site URL, a `mainEntityOfPage` equal to the artifact page's canonical URL, and an `image` equal to the page's Open Graph image.
+Each artifact `Article` SHALL carry the headline, the description, the publication date, the updated date when present, an `author` that is a `Person` with the owner's name and the site URL, a `mainEntityOfPage` equal to the artifact page's canonical URL, and an `image` equal to the page's Open Graph image. The artifact page SHALL show the author's name as a visible byline linking to the About page.
 
 #### Scenario: Structured data validates
 - **WHEN** any page's structured data is parsed
@@ -84,7 +84,7 @@ Each artifact `Article` SHALL carry the headline, the description, the publicati
 
 #### Scenario: Article is attributed and anchored
 - **WHEN** an artifact page's `Article` is parsed
-- **THEN** its `author.name` equals the owner's name, `mainEntityOfPage` equals the page's canonical URL, and `image` equals the page's `og:image`
+- **THEN** its `author.name` equals the owner's name and the visible byline, `mainEntityOfPage` equals the page's canonical URL, and `image` equals the page's `og:image`
 
 #### Scenario: Structured data agrees with page metadata
 - **WHEN** an artifact page's `Article` dates are compared to its `article:published_time` and `article:modified_time` properties
