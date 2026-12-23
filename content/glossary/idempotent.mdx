@@ -1,6 +1,8 @@
 ---
 term: Idempotent
 summary: An operation that leaves the system in the same end state no matter how many times it's applied, which is what makes retrying it safe.
+related:
+  - error-handling
 ---
 
 Setting a value to `5` is idempotent: running it once or five times leaves the same result. Incrementing a value by `1` is not: running it five times leaves a different result than running it once. The distinction matters most at a network boundary, where a request can time out without the caller knowing whether it actually succeeded on the server.

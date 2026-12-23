@@ -71,6 +71,11 @@ export const Nav = {
   ] satisfies SocialLink[],
 } as const;
 
+/** Public profiles of the owner, for structured data `sameAs`. */
+export const PROFILE_URLS = Nav.social
+  .map((link) => link.href)
+  .filter((href) => href.startsWith("http"));
+
 export const Home = {
   eyebrow: "IHOR MUKOVOZ | FRONT-END DEVELOPER · LEAD DEVELOPER",
   displayStatement: "Software, systems,\nexperiments.",
@@ -145,8 +150,8 @@ export const Home = {
 
 export const About = {
   eyebrow: "ABOUT / IHOR MUKOVOZ",
-  title: "Frontend work,\nmade durable.",
-  lead: "I’m a frontend developer and technical lead based in Ukraine. I build web and cross-platform products, and help their foundations remain understandable as they grow.",
+  title: "Frontend developer\nand technical lead.",
+  lead: "Based in Ukraine, I build web and cross-platform products and help their foundations remain understandable as they grow.",
   detail:
     "My daily work is mostly TypeScript and React, with a focus on frontend architecture, legacy modernization, product development, and technical leadership.",
   resumeCta: "Résumé / CV",
@@ -258,8 +263,8 @@ export const Glossary = {
 
 export const Tools = {
   eyebrow: "TOOLS",
-  title: "Small utilities.",
-  lede: "Browser tools for inspecting URLs and converting timestamps.",
+  title: "Browser tools\nfor developers.",
+  lede: "URL inspection and timestamp conversion in the browser.",
   collectionEyebrow: "TOOL COLLECTION",
   collectionTitle: "Pick a task.",
   openCta: "Open tool →",

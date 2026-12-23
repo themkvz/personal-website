@@ -56,9 +56,11 @@ Every page SHALL emit Open Graph metadata comprising at minimum type, site name,
 
 ### Requirement: Structured data
 
-The site SHALL emit valid structured data: `WebSite` and `Person` on the home page, `Article` plus `BreadcrumbList` on artifact pages, `DefinedTermSet` on the glossary index, and `DefinedTerm` plus `BreadcrumbList` on glossary term pages. Structured data SHALL describe only content that is actually visible on the page.
+The site SHALL emit valid structured data: `WebSite` and `Person` on the home page, `ProfilePage` on the About page, `Article` plus `BreadcrumbList` on artifact pages, `DefinedTermSet` on the glossary index, and `DefinedTerm` plus `BreadcrumbList` on glossary term pages. Structured data SHALL describe only content that is actually visible on the page.
 
 The home page `Person` SHALL carry the owner's name, the site URL, the job title shown in the profile card, a `sameAs` list containing every public profile the page links to (at minimum GitHub and LinkedIn), the country shown in the profile, and a `knowsAbout` list of the practice areas the page names.
+
+The About page `ProfilePage` SHALL carry the page's canonical URL and a `mainEntity` that is a `Person` with the owner's name, the site URL, the page's lead as `description`, and the same `sameAs` list as the home page `Person`.
 
 Each artifact `Article` SHALL carry the headline, the description, the publication date, the updated date when present, an `author` that is a `Person` with the owner's name and the site URL, a `mainEntityOfPage` equal to the artifact page's canonical URL, and an `image` equal to the page's Open Graph image.
 
@@ -74,6 +76,11 @@ Each artifact `Article` SHALL carry the headline, the description, the publicati
 - **WHEN** the home page `Person` is parsed
 - **THEN** its `sameAs` contains the GitHub and LinkedIn URLs that the page's social links point to
 - **AND** its `jobTitle`, `address.addressCountry`, and every `knowsAbout` entry match text rendered on the page
+
+#### Scenario: About page describes the same person
+- **WHEN** the About page `ProfilePage` is parsed
+- **THEN** its `url` equals the page's canonical URL
+- **AND** its `mainEntity` name, `url`, and `sameAs` equal those of the home page `Person`
 
 #### Scenario: Article is attributed and anchored
 - **WHEN** an artifact page's `Article` is parsed

@@ -6,6 +6,8 @@ aka:
 related:
   - hydration
   - react-server-components
+  - bff
+  - content-security-policy
 ---
 
 SSR renders the component tree to HTML on the server for each request, so the browser receives a fully-formed page rather than an empty shell that JavaScript fills in after loading. That matters most for the first paint a user or a crawler sees: content and structured metadata are present immediately, before any client-side JavaScript has executed, which is why it's the default posture for anything that cares about search visibility or perceived load time.

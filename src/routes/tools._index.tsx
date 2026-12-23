@@ -12,7 +12,7 @@ import type { Route } from "./+types/tools._index";
 
 export const meta: Route.MetaFunction = () =>
   pageMeta({
-    title: "Tools | Ihor Mukovoz",
+    title: "Browser tools for developers | Ihor Mukovoz",
     description: Tools.lede,
     path: "/tools",
   });

@@ -10,8 +10,9 @@ import { SOCIAL_ICONS } from "~/components/atoms/social-icons";
 import { Surface } from "~/components/atoms/surface";
 import { SectionHeader } from "~/components/composites/section-header";
 import { Container } from "~/components/layout/container";
+import { JsonLd } from "~/components/layout/json-ld";
 import { Section } from "~/components/layout/section";
-import { About, Site } from "~/constants";
+import { About, PROFILE_URLS, Site } from "~/constants";
 import { experience, experienceBodies } from "~/content";
 import { pageMeta } from "~/lib/meta";
 import { TRACK_EVENTS } from "~/lib/openpanel/events";
@@ -31,7 +32,7 @@ export function loader() {
 
 export const meta: Route.MetaFunction = () =>
   pageMeta({
-    title: "About | Ihor Mukovoz",
+    title: "Ihor Mukovoz | Frontend developer and technical lead",
     description: About.lead,
     path: "/about",
   });
@@ -48,6 +49,20 @@ export default function AboutRoute({ loaderData }: Route.ComponentProps) {
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@type": "ProfilePage",
+          url: `${Site.baseUrl}/about`,
+          mainEntity: {
+            "@type": "Person",
+            name: Site.ownerName,
+            url: Site.baseUrl,
+            description: About.lead,
+            sameAs: PROFILE_URLS,
+          },
+        }}
+      />
+
       <Section>
         <Container className="flex flex-col gap-12 lg:flex-row lg:items-start lg:justify-between">
           <div className="flex max-w-[780px] flex-col gap-8">

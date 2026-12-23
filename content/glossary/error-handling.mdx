@@ -3,6 +3,8 @@ term: Error handling
 summary: Deciding, for each way a function can fail, how it's made visible, and what a caller should do about it.
 related:
   - result-type
+  - idempotent
+  - source-map
 ---
 
 An operation can fail in ways that are expected (a network request times out; a form field doesn't validate) and ways that are not (a programming bug; a violated invariant). Treating both the same, by throwing an exception for either, hides the expected failures from the type system and from every caller who doesn't happen to read the implementation.

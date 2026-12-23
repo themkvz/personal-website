@@ -12,7 +12,7 @@ import { ToolCard } from "~/components/composites/tool-card";
 import { Container } from "~/components/layout/container";
 import { JsonLd } from "~/components/layout/json-ld";
 import { Section } from "~/components/layout/section";
-import { Home, Nav, Site, Tools as ToolsCopy } from "~/constants";
+import { Home, PROFILE_URLS, Site, Tools as ToolsCopy } from "~/constants";
 import { tools } from "~/content";
 import { artifacts } from "~/content/published.server";
 import {
@@ -87,9 +87,7 @@ export default function HomeRoute({ loaderData }: Route.ComponentProps) {
           name: Site.ownerName,
           url: Site.baseUrl,
           jobTitle: Home.profileRole,
-          sameAs: Nav.social
-            .map((link) => link.href)
-            .filter((href) => href.startsWith("http")),
+          sameAs: PROFILE_URLS,
           address: { "@type": "PostalAddress", addressCountry: Site.location },
           knowsAbout: Home.profileTopics,
         }}

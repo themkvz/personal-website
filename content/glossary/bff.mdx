@@ -3,6 +3,8 @@ term: Backend for frontend
 summary: A backend service built specifically to serve one frontend's needs, sitting between the browser and one or more downstream APIs.
 aka:
   - BFF
+related:
+  - react-router
 ---
 
 A BFF gives the frontend the data shape and endpoints it needs, so it does not have to coordinate calls to several services or fetch fields it will not use. It's also the natural place to hold anything that shouldn't reach the browser: an API secret, a session cookie's server-side validation, a call to an internal service with no public-facing auth.
